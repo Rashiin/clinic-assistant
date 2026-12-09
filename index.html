@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinic Enquiry Assistant — every new patient answered, evenings and weekends</title>
+<meta name="description" content="For independent UK dental and aesthetics clinics: an assistant that answers new patient enquiries within a minute, day or night, and hands your team a ready-to-book summary.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f4ee; --card: #fffdf9; --ink: #1c2422; --ink2: #47524f; --muted: #7d8784; --line: #e3ddd2;
+  --teal: #0f5a54; --teal2: #e3efec; --amber: #c9822b; --wa: #e7f7dd; --wa2: #ffffff; --chat: #efe9df;
+  --serif: "Fraunces", Georgia, serif; --sans: "Inter", system-ui, sans-serif;
+  --r: 16px; --shadow: 0 1px 2px rgba(28,36,34,.05), 0 12px 32px rgba(28,36,34,.08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 var(--sans); }
+h1, h2, h3, p { margin: 0; }
+a { color: var(--teal); }
+button { font: inherit; cursor: pointer; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+.eyebrow { font: 600 13px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+h1 { font: 600 clamp(36px, 5.4vw, 60px)/1.06 var(--serif); letter-spacing: -.02em; }
+h2 { font: 600 clamp(28px, 3.6vw, 40px)/1.12 var(--serif); letter-spacing: -.015em; }
+h3 { font: 600 19px/1.3 var(--sans); }
+.lede { font-size: 20px; color: var(--ink2); max-width: 34em; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; border: 0; }
+.btn.primary { background: var(--teal); color: #fff; }
+.btn.primary:hover { background: #0b4843; }
+.btn.ghost { background: transparent; color: var(--teal); box-shadow: inset 0 0 0 1.5px var(--teal); }
+section { padding: 84px 0; }
+.rule { border-top: 1px solid var(--line); }
+
+/* top */
+.top { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
+.logo { font: 600 18px var(--serif); color: var(--ink); text-decoration: none; }
+.logo b { color: var(--teal); }
+.top a.small { font-size: 15px; font-weight: 600; text-decoration: none; }
+
+/* hero */
+.hero { padding: 40px 0 72px; display: grid; gap: 48px; grid-template-columns: 1fr; align-items: center; }
+@media (min-width: 920px) { .hero { grid-template-columns: 1.08fr .92fr; } }
+.hero .lede { margin: 22px 0 30px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 30px; color: var(--ink2); font-size: 15px; padding: 0; list-style: none; }
+.facts li::before { content: "✓"; color: var(--teal); font-weight: 700; margin-right: 7px; }
+
+/* phone demo */
+.phone { background: var(--card); border-radius: 30px; box-shadow: var(--shadow); padding: 12px; max-width: 420px; margin: 0 auto; width: 100%; }
+.phead { display: flex; align-items: center; gap: 10px; padding: 8px 10px 12px; border-bottom: 1px solid var(--line); }
+.avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--teal); color: #fff; display: grid; place-items: center; font: 600 16px var(--serif); }
+.phead b { display: block; font-size: 15px; }
+.phead small { color: var(--muted); font-size: 12.5px; }
+.clock { margin-left: auto; font-size: 12px; color: var(--muted); text-align: right; }
+.chat { height: 430px; overflow-y: auto; padding: 14px 8px; background: var(--chat); border-radius: 18px; margin-top: 10px; display: flex; flex-direction: column; gap: 8px; scroll-behavior: smooth; }
+.msg { max-width: 84%; padding: 9px 12px 7px; border-radius: 14px; font-size: 14.5px; line-height: 1.5; box-shadow: 0 1px 1px rgba(0,0,0,.05); white-space: pre-line; animation: in .25s ease-out; }
+.msg time { display: block; text-align: right; font-size: 11px; color: var(--muted); margin-top: 2px; }
+.msg.them { align-self: flex-end; background: var(--wa); border-bottom-right-radius: 4px; }
+.msg.bot { align-self: flex-start; background: var(--wa2); border-bottom-left-radius: 4px; }
+.msg.sys { align-self: center; background: transparent; box-shadow: none; color: var(--muted); font-size: 12px; padding: 2px; }
+.typing { align-self: flex-start; background: #fff; border-radius: 14px; padding: 10px 14px; display: flex; gap: 4px; }
+.typing i { width: 6px; height: 6px; border-radius: 50%; background: #9aa5a2; animation: blink 1s infinite; }
+.typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes blink { 50% { opacity: .25; } }
+@keyframes in { from { opacity: 0; transform: translateY(6px); } }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 4px 4px; min-height: 54px; }
+.choices button { border: 1.5px solid var(--teal); background: #fff; color: var(--teal); border-radius: 999px; padding: 7px 13px; font-size: 14px; font-weight: 500; }
+.choices button:hover { background: var(--teal2); }
+.demo-note { text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+
+/* handover card */
+.handover { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); padding: 22px; max-width: 420px; margin: 18px auto 0; border-left: 4px solid var(--amber); display: none; }
+.handover.show { display: block; animation: in .4s ease-out; }
+.handover .eyebrow { color: var(--amber); }
+.handover dl { margin: 12px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 14.5px; }
+.handover dt { color: var(--muted); }
+.handover dd { margin: 0; }
+
+/* problem */
+.split { display: grid; gap: 40px; grid-template-columns: 1fr; }
+@media (min-width: 860px) { .split { grid-template-columns: .9fr 1.1fr; } }
+.split p + p { margin-top: 16px; }
+.split .body { color: var(--ink2); }
+
+/* steps */
+.steps { display: grid; gap: 18px; grid-template-columns: 1fr; margin-top: 40px; counter-reset: s; }
+@media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+.step { background: var(--card); border-radius: var(--r); padding: 26px; box-shadow: var(--shadow); }
+.step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--teal2); color: var(--teal); font: 600 16px var(--serif); margin-bottom: 14px; }
+.step p { color: var(--ink2); margin-top: 8px; font-size: 16px; }
+
+/* rules */
+.rules { display: grid; gap: 14px 40px; grid-template-columns: 1fr; margin-top: 34px; padding: 0; list-style: none; }
+@media (min-width: 760px) { .rules { grid-template-columns: 1fr 1fr; } }
+.rules li { padding-left: 30px; position: relative; color: var(--ink2); }
+.rules li::before { content: ""; position: absolute; left: 0; top: 9px; width: 14px; height: 8px; border-left: 2.5px solid var(--teal); border-bottom: 2.5px solid var(--teal); transform: rotate(-45deg); }
+.rules b { color: var(--ink); }
+
+/* price */
+.price { background: var(--teal); color: #fff; border-radius: 24px; padding: 44px; display: grid; gap: 34px; grid-template-columns: 1fr; }
+@media (min-width: 860px) { .price { grid-template-columns: 1fr 1fr; padding: 56px; } }
+.price .eyebrow { color: #9fd3cb; }
+.price h2 { color: #fff; margin-top: 10px; }
+.price p { color: #cfe5e1; margin-top: 14px; }
+.tiers { display: grid; gap: 14px; }
+.tier { background: rgba(255,255,255,.08); border-radius: var(--r); padding: 22px 24px; }
+.tier .amt { font: 600 34px var(--serif); }
+.tier .amt small { font: 500 15px var(--sans); color: #cfe5e1; margin-left: 4px; }
+.tier p { margin-top: 6px; font-size: 15.5px; }
+
+/* about */
+.cases { display: grid; gap: 16px; grid-template-columns: 1fr; margin-top: 30px; }
+@media (min-width: 760px) { .cases { grid-template-columns: 1fr 1fr; } }
+.case { border-top: 2px solid var(--ink); padding-top: 14px; }
+.case p { color: var(--ink2); font-size: 16px; margin-top: 6px; }
+
+/* faq */
+details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+summary::after { content: "+"; color: var(--teal); font-size: 22px; line-height: 1; }
+details[open] summary::after { content: "–"; }
+details p { color: var(--ink2); margin-top: 10px; max-width: 46em; }
+
+/* close */
+.close { text-align: center; }
+.close .lede { margin: 16px auto 28px; }
+footer { padding: 34px 0 50px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+
+<div class="wrap top">
+  <a class="logo" href="#">Clinic <b>Enquiry</b> Assistant</a>
+  <a class="small" href="#talk">Book a 20-minute call →</a>
+</div>
+
+<div class="wrap hero">
+  <div>
+    <p class="eyebrow">For independent dental &amp; aesthetics clinics in the UK</p>
+    <h1 style="margin-top:14px">Every new patient enquiry answered within a minute. Including Sunday night.</h1>
+    <p class="lede">A lot of treatment enquiries arrive after reception has gone home. The assistant replies straight away on your website, WhatsApp and Instagram, answers the usual questions from your own price list, and hands your team a ready-to-book summary in the morning.</p>
+    <div class="cta">
+      <a class="btn primary" href="#talk">Book a 20-minute call</a>
+      <a class="btn ghost" href="#demo" id="playHero">Watch it answer ↓</a>
+    </div>
+    <ul class="facts">
+      <li>Your prices, your tone</li>
+      <li>Never gives clinical advice</li>
+      <li>UK GDPR, data processing agreement</li>
+    </ul>
+  </div>
+
+  <div id="demo">
+    <div class="phone">
+      <div class="phead">
+        <div class="avatar">L</div>
+        <div><b>Larkfield Dental Studio</b><small>Demo clinic · assistant replies</small></div>
+        <div class="clock">Sunday<br><span id="clockT">21:47</span></div>
+      </div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <div class="choices" id="choices"></div>
+    </div>
+    <p class="demo-note">A scripted demo with a made-up clinic. Pick what the patient says.</p>
+    <div class="handover" id="handover">
+      <p class="eyebrow">What reception sees on Monday at 8:00</p>
+      <dl id="hdl"></dl>
+    </div>
+  </div>
+</div>
+
+<section class="rule">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">The problem</p>
+      <h2 style="margin-top:10px">The patient who enquires at 9pm has usually asked two other clinics by 9:05.</h2>
+    </div>
+    <div class="body">
+      <p>Someone thinking about implants or aligners researches in the evening, fills in three contact forms and books with whoever answers first. Your team is excellent on the phone at 10am, but by then the decision is often made.</p>
+      <p>Hiring an evening receptionist doesn't pay for itself. A generic chatbot that says "please call us during opening hours" doesn't help either. What helps is a quick, accurate, friendly answer that moves the patient towards a consultation, and a clean handover so your team can confirm it first thing.</p>
+    </div>
+  </div>
+</section>
+
+<section class="rule">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2 style="margin-top:10px;max-width:20em">Set up in about two weeks. Your team stays in charge.</h2>
+    <div class="steps">
+      <div class="step"><h3>We learn your clinic</h3><p>Your treatments, prices "from", finance options, opening hours, parking, the questions reception answers every day. You approve every answer before it goes live.</p></div>
+      <div class="step"><h3>It answers where patients ask</h3><p>Website chat, WhatsApp Business and Instagram DMs. It answers, asks the right questions, and offers consultation times or takes their preferred slot.</p></div>
+      <div class="step"><h3>Reception gets a summary</h3><p>Name, treatment, budget, preferred time, anything sensitive flagged. Booked straight into your diary where your system allows, otherwise confirmed by your team in one click.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="rule">
+  <div class="wrap">
+    <p class="eyebrow">Ground rules</p>
+    <h2 style="margin-top:10px;max-width:20em">Built for a clinic, not a shop.</h2>
+    <ul class="rules">
+      <li><b>No clinical advice.</b> Symptoms, pain, medication or "is this normal?" go straight to your team, with an emergency line where you have one.</li>
+      <li><b>Only your information.</b> It answers from what you've approved. If it doesn't know, it says so and passes it on.</li>
+      <li><b>UK GDPR.</b> A data processing agreement with your clinic, and patient messages are never used to train AI models.</li>
+      <li><b>Easy to switch off.</b> One switch hands everything back to your team, for an evening or for good.</li>
+      <li><b>Monthly review.</b> You see every conversation, what was booked, and what it couldn't answer, so the answers get better.</li>
+      <li><b>No long contract.</b> Monthly, cancel any time.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap price">
+    <div>
+      <p class="eyebrow">Pricing</p>
+      <h2>Less than one implant consultation a month.</h2>
+      <p>One set-up fee, then a flat monthly fee. AI usage, hosting and changes to answers are included. No per-message charges.</p>
+    </div>
+    <div class="tiers">
+      <div class="tier"><div class="amt">£750<small>one-off set-up</small></div><p>Learning your clinic, writing and approving answers, connecting website, WhatsApp and Instagram, training your team (30 minutes).</p></div>
+      <div class="tier"><div class="amt">£150<small>per month</small></div><p>Running costs, monitoring, monthly review, updates to prices and treatments. Cancel any month.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="rule" id="about">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Who builds it</p>
+      <h2 style="margin-top:10px">Rashin Gholijani Farahani</h2>
+      <p style="margin-top:14px;color:var(--ink2)">MSc in Artificial Intelligence. Based in Girona, Spain, working with clients remotely. I build messaging assistants that real businesses run every day, and I set each one up personally.</p>
+    </div>
+    <div>
+      <div class="cases">
+        <div class="case"><h3>Rental enquiries and bookings</h3><p>An assistant that answers guests and handles bookings for a furnished-apartment business. It was later extended to two more buildings.</p></div>
+        <div class="case"><h3>Site reports from WhatsApp</h3><p>For a construction company: messages from site groups turned into a daily brief and weekly follow-up for management.</p></div>
+        <div class="case"><h3>A 250-attendee medical conference</h3><p>Registration and event platform for a medical congress, tested with more than 250 automated checks.</p></div>
+        <div class="case"><h3>Expenses into spreadsheets</h3><p>Petty-cash messages turned into a Google Sheet whose totals match the client's own books.</p></div>
+      </div>
+      <p style="margin-top:18px;font-size:14px;color:var(--muted)">Client names are kept private.</p>
+    </div>
+  </div>
+</section>
+
+<section class="rule">
+  <div class="wrap">
+    <p class="eyebrow">Questions</p>
+    <h2 style="margin-top:10px">What clinics usually ask</h2>
+    <div style="margin-top:26px">
+      <details><summary>Does it work with our booking system?</summary><p>Where your system allows it (many do, for example through an online booking link or an API), it can offer real free slots. Where it doesn't, it collects the patient's preferred day and time and your team confirms in the morning. Either way the patient gets an answer straight away.</p></details>
+      <details><summary>Will patients know they are talking to an assistant?</summary><p>Yes. It introduces itself as the clinic's assistant and offers a person at any point. Patients mostly care that they got a clear answer quickly.</p></details>
+      <details><summary>What if it says something wrong?</summary><p>It only uses answers you've approved, it hands over anything clinical or unusual, and you see every conversation. In the first weeks I review conversations with you and adjust the answers.</p></details>
+      <details><summary>We already have a chat widget on the website.</summary><p>Most widgets collect a message and wait for office hours. This replies properly, on WhatsApp and Instagram too, and moves the patient towards a consultation. It can sit in your existing widget or replace it.</p></details>
+      <details><summary>How long does it take?</summary><p>About two weeks from our first call, most of which is agreeing the answers with you. Your team needs about an hour in total.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="rule close" id="talk">
+  <div class="wrap">
+    <h2>Want to see it with your own prices?</h2>
+    <p class="lede">In a 20-minute call I'll show the assistant answering three real questions your clinic gets, using the treatments and prices on your website.</p>
+    <a class="btn primary" id="mail" href="#">Email me to book a call</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Clinic Enquiry Assistant · Rashin Gholijani Farahani · Girona, Spain · <a id="mail2" href="#">email</a><br>Larkfield Dental Studio is a made-up clinic used for the demo.</div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  /* ---- contact: set before publishing ---- */
+  const CONTACT_EMAIL = "farahanirashin@gmail.com";
+  const SUBJECT = "Enquiry assistant for our clinic";
+  const mail = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(SUBJECT);
+  document.getElementById("mail").href = mail;
+  document.getElementById("mail2").href = mail;
+
+  /* ---- scripted demo ---- */
+  const chat = document.getElementById("chat"), choices = document.getElementById("choices");
+  const handover = document.getElementById("handover"), hdl = document.getElementById("hdl");
+  let minute = 47, info = {};
+  const now = () => "21:" + String(minute).padStart(2, "0");
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const scroll = () => { chat.scrollTop = chat.scrollHeight; };
+
+  function add(who, text) {
+    const d = document.createElement("div");
+    d.className = "msg " + who;
+    d.textContent = text;
+    if (who !== "sys") { const t = document.createElement("time"); t.textContent = now(); d.appendChild(t); }
+    chat.appendChild(d); scroll();
+  }
+  async function bot(text, ms) {
+    const t = document.createElement("div"); t.className = "typing"; t.innerHTML = "<i></i><i></i><i></i>";
+    chat.appendChild(t); scroll();
+    await wait(ms || Math.min(1800, 500 + text.length * 9));
+    t.remove(); add("bot", text);
+  }
+  function ask(opts) {
+    choices.innerHTML = "";
+    return new Promise((res) => opts.forEach((o) => {
+      const b = document.createElement("button"); b.textContent = o.label;
+      b.onclick = () => { choices.innerHTML = ""; add("them", o.say || o.label); res(o); };
+      choices.appendChild(b);
+    }));
+  }
+
+  async function run() {
+    chat.innerHTML = ""; choices.innerHTML = ""; handover.classList.remove("show"); minute = 47; info = {};
+    add("sys", "Sunday · clinic closed");
+    add("them", "Hi, how much is Invisalign at your clinic? Do you do payment plans?");
+    await bot("Hi, thanks for getting in touch with Larkfield Dental Studio 😊 I'm the clinic's assistant.\n\nInvisalign starts from £2,950 depending on how much movement you need. We offer 0% finance over 12 months, or spread it over up to 5 years, from about £55 a month.\n\nThe first step is a consultation with a 3D scan, which is £50 and taken off the treatment if you go ahead.", 2200);
+    minute++;
+    await bot("Can I ask what you'd like to change? It helps the dentist prepare.");
+    const a = await ask([
+      { label: "Gaps at the front", say: "I've got a few gaps at the front and one tooth that's a bit crooked", k: "Gaps at the front, one crooked tooth" },
+      { label: "Crowding", say: "My bottom teeth are quite crowded, I had braces as a teenager", k: "Crowding, lower teeth. Braces as a teenager" },
+      { label: "Something hurts", say: "Actually one of my teeth has been hurting a lot since Friday", k: "pain" },
+    ]);
+    minute++;
+    if (a.k === "pain") {
+      await bot("I'm sorry to hear that. I can't give advice about pain, so I've flagged this for our team as a priority.\n\nIf it's severe, swelling, or affecting your breathing or swallowing, please call NHS 111 or go to A&E now.\n\nOtherwise our emergency appointments open at 8:00 tomorrow. Can I take your name and number so the team calls you first thing?", 2400);
+      await ask([{ label: "Sarah, 07700 900123", say: "Sarah Collins, 07700 900123" }]);
+      minute++;
+      await bot("Thanks Sarah. You're first on the list for a call at 8:00 tomorrow. I hope it eases overnight.");
+      return show({ Patient: "Sarah Collins · 07700 900123", Reason: "Tooth pain since Friday (not triaged by assistant)", Flag: "⚠ Priority call at 8:00 · NHS 111 advice given", Source: "WhatsApp · Sun 21:49" });
+    }
+    info.reason = a.k;
+    await bot("That's a very common Invisalign case 👍 The dentist will confirm at the consultation, and you'll see a 3D preview of the result on the day.\n\nThese consultation times are free this week:");
+    const s = await ask([
+      { label: "Tue 17:30" }, { label: "Wed 12:15" }, { label: "Sat 10:00" },
+    ]);
+    info.slot = s.label; minute++;
+    await bot("Great, I've held " + s.label + " for you. What name and mobile number should I put it under?");
+    await ask([{ label: "Sarah, 07700 900123", say: "Sarah Collins, 07700 900123" }]);
+    minute++;
+    await bot("Lovely, thanks Sarah. You're pencilled in for " + s.label + " at our Larkfield Road practice (free parking at the back).\n\nOur team will confirm by text tomorrow morning. Anything else I can help with?");
+    await ask([{ label: "Is the £50 refundable?", say: "Is the £50 refundable if I don't go ahead?" }]);
+    minute++;
+    await bot("The £50 covers the consultation and 3D scan, so it isn't refunded if you decide not to go ahead. If you do, it comes off your treatment. You can move the appointment for free with 24 hours' notice.");
+    show({ Patient: "Sarah Collins · 07700 900123", Treatment: "Invisalign · " + info.reason, Interest: "Asked about finance and the £50 consultation", Booking: info.slot + " · pencilled, needs confirming", Source: "WhatsApp · Sun 21:47–21:53" });
+  }
+  function show(rows) {
+    hdl.innerHTML = Object.entries(rows).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+    handover.classList.add("show");
+    const again = document.createElement("button"); again.textContent = "↺ Play again";
+    again.onclick = run; choices.appendChild(again);
+  }
+
+  /* start when the demo scrolls into view */
+  let started = false;
+  const go = () => { if (!started) { started = true; run(); } };
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { go(); o.disconnect(); } }, { threshold: .4 }).observe(chat);
+  } else go();
+  document.getElementById("playHero").addEventListener("click", go);
+})();
+</script>
+</body>
+</html>
