@@ -6,250 +6,409 @@
 <title>Clinic Enquiry Assistant — every new patient answered, evenings and weekends</title>
 <meta name="description" content="For independent UK dental and aesthetics clinics: an assistant that answers new patient enquiries within a minute, day or night, and hands your team a ready-to-book summary.">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f5a54">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --paper: #f7f4ee; --card: #fffdf9; --ink: #1c2422; --ink2: #47524f; --muted: #7d8784; --line: #e3ddd2;
-  --teal: #0f5a54; --teal2: #e3efec; --amber: #c9822b; --wa: #e7f7dd; --wa2: #ffffff; --chat: #efe9df;
+  --paper: #f6f2ea; --card: #fffdf9; --ink: #16201e; --ink2: #45514e; --muted: #7b8582; --line: #e4ddd0;
+  --teal: #0f5a54; --teal-d: #0a3f3b; --teal2: #e2eeeb; --mint: #9fd3cb; --amber: #d08a2e; --amber2: #fbeedb;
+  --wa-head: #0f5a54; --wa-me: #dcf5d0; --wa-bg: #efe7dc;
   --serif: "Fraunces", Georgia, serif; --sans: "Inter", system-ui, sans-serif;
-  --r: 16px; --shadow: 0 1px 2px rgba(28,36,34,.05), 0 12px 32px rgba(28,36,34,.08);
+  --r: 18px; --shadow: 0 1px 2px rgba(22,32,30,.05), 0 14px 36px rgba(22,32,30,.09);
+  --shadow-lg: 0 2px 6px rgba(22,32,30,.06), 0 40px 80px -20px rgba(10,63,59,.35);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 var(--sans); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.65 var(--sans); overflow-x: hidden; }
 h1, h2, h3, p { margin: 0; }
 a { color: var(--teal); }
 button { font: inherit; cursor: pointer; }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
-.eyebrow { font: 600 13px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
-h1 { font: 600 clamp(36px, 5.4vw, 60px)/1.06 var(--serif); letter-spacing: -.02em; }
-h2 { font: 600 clamp(28px, 3.6vw, 40px)/1.12 var(--serif); letter-spacing: -.015em; }
+svg { display: block; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font: 600 12.5px var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--teal); }
+.eyebrow::before { content: ""; width: 18px; height: 2px; background: currentColor; border-radius: 2px; }
+h1 { font: 600 clamp(38px, 5.6vw, 66px)/1.03 var(--serif); letter-spacing: -.025em; }
+h1 em { font-style: italic; font-weight: 500; color: var(--teal); position: relative; white-space: nowrap; }
+h1 em svg { position: absolute; left: -2%; bottom: -.16em; width: 104%; height: .32em; overflow: visible; }
+h1 em path { stroke: var(--amber); stroke-width: 5; fill: none; stroke-linecap: round; stroke-dasharray: 420; stroke-dashoffset: 420; animation: draw 1.1s .6s ease-out forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+h2 { font: 600 clamp(29px, 3.8vw, 44px)/1.1 var(--serif); letter-spacing: -.02em; }
+h2 em { font-style: italic; font-weight: 500; color: var(--teal); }
 h3 { font: 600 19px/1.3 var(--sans); }
-.lede { font-size: 20px; color: var(--ink2); max-width: 34em; }
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 999px; font-weight: 600; text-decoration: none; border: 0; }
-.btn.primary { background: var(--teal); color: #fff; }
-.btn.primary:hover { background: #0b4843; }
-.btn.ghost { background: transparent; color: var(--teal); box-shadow: inset 0 0 0 1.5px var(--teal); }
-section { padding: 84px 0; }
-.rule { border-top: 1px solid var(--line); }
+.lede { font-size: 19.5px; color: var(--ink2); max-width: 33em; }
+.btn { display: inline-flex; align-items: center; gap: 9px; padding: 15px 24px; border-radius: 999px; font-weight: 600; text-decoration: none; border: 0; transition: transform .15s, box-shadow .15s, background .15s; }
+.btn.primary { background: var(--teal); color: #fff; box-shadow: 0 8px 20px -6px rgba(15,90,84,.55); }
+.btn.primary:hover { background: var(--teal-d); transform: translateY(-1px); box-shadow: 0 12px 26px -8px rgba(15,90,84,.6); }
+.btn.ghost { color: var(--teal); background: rgba(255,255,255,.6); box-shadow: inset 0 0 0 1.5px rgba(15,90,84,.35); }
+.btn.ghost:hover { box-shadow: inset 0 0 0 1.5px var(--teal); }
+.btn svg { width: 18px; height: 18px; }
+section { padding: 96px 0; position: relative; }
 
-/* top */
-.top { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
-.logo { font: 600 18px var(--serif); color: var(--ink); text-decoration: none; }
-.logo b { color: var(--teal); }
-.top a.small { font-size: 15px; font-weight: 600; text-decoration: none; }
+/* reveal */
+.rv { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } h1 em path { animation: none; stroke-dashoffset: 0; } }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: 20; backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); background: rgba(246,242,234,.72); border-bottom: 1px solid transparent; transition: border-color .2s; }
+.nav.scrolled { border-bottom-color: var(--line); }
+.nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 68px; }
+.logo { display: flex; align-items: center; gap: 10px; font: 600 18px var(--serif); color: var(--ink); text-decoration: none; }
+.logo i { width: 30px; height: 30px; border-radius: 9px; background: var(--teal); display: grid; place-items: center; }
+.logo i svg { width: 17px; height: 17px; }
+.nav a.small { font-size: 15px; font-weight: 600; text-decoration: none; padding: 9px 16px; border-radius: 999px; background: var(--ink); color: #fff; }
 
 /* hero */
-.hero { padding: 40px 0 72px; display: grid; gap: 48px; grid-template-columns: 1fr; align-items: center; }
-@media (min-width: 920px) { .hero { grid-template-columns: 1.08fr .92fr; } }
-.hero .lede { margin: 22px 0 30px; }
+.heroBg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
+.heroBg::before { content: ""; position: absolute; width: 760px; height: 760px; right: -180px; top: -260px; background: radial-gradient(circle, rgba(159,211,203,.55), rgba(159,211,203,0) 65%); }
+.heroBg::after { content: ""; position: absolute; width: 620px; height: 620px; left: -260px; top: 260px; background: radial-gradient(circle, rgba(251,238,219,.95), rgba(251,238,219,0) 65%); }
+.dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(15,90,84,.13) 1px, transparent 1.3px); background-size: 22px 22px; mask-image: radial-gradient(ellipse at 70% 30%, #000 10%, transparent 60%); -webkit-mask-image: radial-gradient(ellipse at 70% 30%, #000 10%, transparent 60%); }
+.heroSec { position: relative; padding: 50px 0 90px; }
+.hero { display: grid; gap: 56px; grid-template-columns: 1fr; align-items: center; }
+@media (min-width: 940px) { .hero { grid-template-columns: 1.05fr .95fr; } }
+.badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: 999px; background: #fff; box-shadow: var(--shadow); font-size: 14px; font-weight: 500; color: var(--ink2); }
+.badge b { background: var(--teal2); color: var(--teal); border-radius: 999px; padding: 2px 9px; font-size: 12.5px; }
+.hero h1 { margin-top: 22px; }
+.hero .lede { margin: 24px 0 32px; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; }
-.facts { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 30px; color: var(--ink2); font-size: 15px; padding: 0; list-style: none; }
-.facts li::before { content: "✓"; color: var(--teal); font-weight: 700; margin-right: 7px; }
+.channels { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 34px; font-size: 14.5px; color: var(--ink2); }
+.channels > span:first-child { color: var(--muted); }
+.chan { display: inline-flex; align-items: center; gap: 7px; font-weight: 500; }
+.chan i { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.chan svg { width: 16px; height: 16px; }
 
-/* phone demo */
-.phone { background: var(--card); border-radius: 30px; box-shadow: var(--shadow); padding: 12px; max-width: 420px; margin: 0 auto; width: 100%; }
-.phead { display: flex; align-items: center; gap: 10px; padding: 8px 10px 12px; border-bottom: 1px solid var(--line); }
-.avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--teal); color: #fff; display: grid; place-items: center; font: 600 16px var(--serif); }
-.phead b { display: block; font-size: 15px; }
-.phead small { color: var(--muted); font-size: 12.5px; }
-.clock { margin-left: auto; font-size: 12px; color: var(--muted); text-align: right; }
-.chat { height: 430px; overflow-y: auto; padding: 14px 8px; background: var(--chat); border-radius: 18px; margin-top: 10px; display: flex; flex-direction: column; gap: 8px; scroll-behavior: smooth; }
-.msg { max-width: 84%; padding: 9px 12px 7px; border-radius: 14px; font-size: 14.5px; line-height: 1.5; box-shadow: 0 1px 1px rgba(0,0,0,.05); white-space: pre-line; animation: in .25s ease-out; }
-.msg time { display: block; text-align: right; font-size: 11px; color: var(--muted); margin-top: 2px; }
-.msg.them { align-self: flex-end; background: var(--wa); border-bottom-right-radius: 4px; }
-.msg.bot { align-self: flex-start; background: var(--wa2); border-bottom-left-radius: 4px; }
-.msg.sys { align-self: center; background: transparent; box-shadow: none; color: var(--muted); font-size: 12px; padding: 2px; }
-.typing { align-self: flex-start; background: #fff; border-radius: 14px; padding: 10px 14px; display: flex; gap: 4px; }
+/* phone */
+.stage { position: relative; max-width: 400px; margin: 0 auto; width: 100%; }
+.phone { position: relative; background: #121816; border-radius: 46px; padding: 11px; box-shadow: var(--shadow-lg); }
+.screen { background: var(--wa-bg); border-radius: 36px; overflow: hidden; position: relative; }
+.status { display: flex; justify-content: space-between; align-items: center; padding: 12px 26px 4px; background: var(--wa-head); color: #fff; font-size: 13px; font-weight: 600; }
+.status .notch { width: 90px; height: 24px; background: #121816; border-radius: 0 0 14px 14px; position: absolute; left: 50%; top: 0; transform: translateX(-50%); }
+.status .sig { display: flex; gap: 4px; align-items: center; }
+.status .sig svg { width: 16px; height: 12px; }
+.phead { display: flex; align-items: center; gap: 10px; padding: 8px 14px 12px; background: var(--wa-head); color: #fff; }
+.phead .back { opacity: .8; width: 18px; }
+.avatar { width: 38px; height: 38px; border-radius: 50%; background: #fff; color: var(--teal); display: grid; place-items: center; font: 600 17px var(--serif); flex: none; }
+.phead b { display: block; font-size: 15px; line-height: 1.2; }
+.phead small { color: rgba(255,255,255,.75); font-size: 12.5px; }
+.chat { height: 440px; overflow-y: auto; padding: 14px 12px; display: flex; flex-direction: column; gap: 7px; scroll-behavior: smooth;
+  background-color: var(--wa-bg); background-image: radial-gradient(rgba(15,90,84,.06) 1.2px, transparent 1.4px); background-size: 16px 16px; scrollbar-width: none; }
+.chat::-webkit-scrollbar { display: none; }
+.msg { max-width: 86%; padding: 8px 11px 6px; border-radius: 12px; font-size: 14.3px; line-height: 1.48; box-shadow: 0 1px .5px rgba(0,0,0,.13); white-space: pre-line; animation: pop .28s cubic-bezier(.2,.9,.3,1.2); position: relative; }
+.msg time { display: block; text-align: right; font-size: 10.5px; color: #6f7a77; margin-top: 2px; }
+.msg.them { align-self: flex-end; background: var(--wa-me); border-top-right-radius: 3px; }
+.msg.them time::after { content: " ✓✓"; color: #34b7f1; letter-spacing: -2px; }
+.msg.bot { align-self: flex-start; background: #fff; border-top-left-radius: 3px; }
+.msg.sys { align-self: center; background: #fdf3d8; box-shadow: none; color: #6b5a2e; font-size: 12px; padding: 4px 10px; border-radius: 8px; }
+.typing { align-self: flex-start; background: #fff; border-radius: 12px; padding: 11px 14px; display: flex; gap: 4px; box-shadow: 0 1px .5px rgba(0,0,0,.13); }
 .typing i { width: 6px; height: 6px; border-radius: 50%; background: #9aa5a2; animation: blink 1s infinite; }
 .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
-@keyframes blink { 50% { opacity: .25; } }
-@keyframes in { from { opacity: 0; transform: translateY(6px); } }
-.choices { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 4px 4px; min-height: 54px; }
-.choices button { border: 1.5px solid var(--teal); background: #fff; color: var(--teal); border-radius: 999px; padding: 7px 13px; font-size: 14px; font-weight: 500; }
-.choices button:hover { background: var(--teal2); }
-.demo-note { text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+@keyframes blink { 50% { opacity: .25; transform: translateY(-2px); } }
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.97); } }
+.choices { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; padding: 10px 12px 14px; min-height: 58px; background: var(--wa-bg); border-top: 1px solid rgba(0,0,0,.05); }
+.choices button { border: 0; background: #fff; color: var(--teal); border-radius: 999px; padding: 8px 14px; font-size: 13.5px; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.12); transition: transform .12s, background .12s; animation: pop .3s ease-out both; }
+.choices button:nth-child(2) { animation-delay: .06s; } .choices button:nth-child(3) { animation-delay: .12s; }
+.choices button:hover { background: var(--teal); color: #fff; transform: translateY(-1px); }
+.choices .hint { align-self: center; margin-right: auto; font-size: 12px; color: var(--muted); }
 
-/* handover card */
-.handover { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); padding: 22px; max-width: 420px; margin: 18px auto 0; border-left: 4px solid var(--amber); display: none; }
-.handover.show { display: block; animation: in .4s ease-out; }
-.handover .eyebrow { color: var(--amber); }
-.handover dl { margin: 12px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 14.5px; }
+/* floating chips around the phone */
+.chip { position: absolute; z-index: 3; display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 14px; padding: 10px 14px; box-shadow: var(--shadow-lg); font-size: 13.5px; line-height: 1.3; opacity: 0; transform: translateY(10px) scale(.96); transition: opacity .45s, transform .45s cubic-bezier(.2,.9,.3,1.2); pointer-events: none; }
+.chip.on { opacity: 1; transform: none; }
+.chip b { display: block; font-size: 14px; }
+.chip small { color: var(--muted); }
+.chip .ic { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; flex: none; }
+.chip .ic svg { width: 17px; height: 17px; }
+.chip.c1 { left: -64px; top: 66px; } .chip.c1 .ic { background: var(--teal2); color: var(--teal); }
+.chip.c2 { right: -60px; top: 66px; } .chip.c2 .ic { background: var(--amber2); color: var(--amber); }
+.chip.c3 { left: -64px; top: 66px; } .chip.c3 .ic { background: #e8f0fb; color: #2d5fa8; }
+@media (max-width: 560px) { .chip.c1, .chip.c3 { left: 8px; } .chip.c2 { right: 8px; } }
+.demo-note { text-align: center; font-size: 13px; color: var(--muted); margin-top: 16px; }
+
+/* handover */
+.handover { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); padding: 20px 22px; max-width: 400px; margin: 18px auto 0; display: none; position: relative; overflow: hidden; }
+.handover::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--amber); }
+.handover.show { display: block; animation: pop .45s ease-out; }
+.handover .top { display: flex; align-items: center; gap: 10px; }
+.handover .top .eyebrow { color: var(--amber); }
+.handover .top .eyebrow::before { display: none; }
+.handover .tag { margin-left: auto; font-size: 12px; font-weight: 600; background: var(--amber2); color: #8a5a17; border-radius: 999px; padding: 3px 10px; }
+.handover dl { margin: 12px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 7px 16px; font-size: 14.3px; }
 .handover dt { color: var(--muted); }
-.handover dd { margin: 0; }
+.handover dd { margin: 0; font-weight: 500; }
 
-/* problem */
+/* problem / timeline */
+.dark { background: var(--teal-d); color: #fff; border-radius: 34px; margin: 0 14px; overflow: hidden; }
+.dark .eyebrow { color: var(--mint); }
+.dark h2 em { color: var(--mint); }
+.dark .body { color: #cfe2de; }
 .split { display: grid; gap: 40px; grid-template-columns: 1fr; }
-@media (min-width: 860px) { .split { grid-template-columns: .9fr 1.1fr; } }
+@media (min-width: 880px) { .split { grid-template-columns: .95fr 1.05fr; gap: 64px; } }
 .split p + p { margin-top: 16px; }
-.split .body { color: var(--ink2); }
+.timeline { margin-top: 58px; }
+.tl-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.tl-head b { font: 600 18px var(--serif); }
+.tl-head small { color: #9dbdb7; font-size: 13px; }
+.tl { position: relative; height: 112px; }
+.tl-bar { position: absolute; left: 0; right: 0; top: 52px; height: 16px; border-radius: 999px; background: rgba(255,255,255,.1); overflow: hidden; }
+.tl-open { position: absolute; top: 0; bottom: 0; background: linear-gradient(90deg, #4aa79b, #7cc8bc); border-radius: 999px; }
+.tl-ticks { position: absolute; left: 0; right: 0; top: 78px; display: flex; justify-content: space-between; font-size: 12px; color: #8fb3ac; }
+.tl-ticks span { width: 0; display: flex; justify-content: center; white-space: nowrap; }
+.tl-open-lbl { position: absolute; top: 76px; font-size: 12px; color: #fff; font-weight: 600; }
+.pin { position: absolute; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; opacity: 0; transition: opacity .5s, transform .5s; }
+.timeline.in .pin { opacity: 1; }
+.pin span { font-size: 11.5px; font-weight: 600; padding: 3px 8px; border-radius: 7px; white-space: nowrap; }
+.pin.miss span { background: var(--amber); color: #fff; }
+.pin.ok span { background: rgba(255,255,255,.15); color: #e4f2ef; }
+.pin::after { content: ""; width: 2px; height: 26px; margin-top: 2px; background: currentColor; opacity: .6; }
+.pin.miss { color: var(--amber); } .pin.ok { color: #7cc8bc; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 8px; font-size: 13.5px; color: #cfe2de; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; margin-right: 7px; vertical-align: -1px; }
 
 /* steps */
-.steps { display: grid; gap: 18px; grid-template-columns: 1fr; margin-top: 40px; counter-reset: s; }
-@media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); } }
-.step { background: var(--card); border-radius: var(--r); padding: 26px; box-shadow: var(--shadow); }
-.step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--teal2); color: var(--teal); font: 600 16px var(--serif); margin-bottom: 14px; }
+.steps { display: grid; gap: 20px; grid-template-columns: 1fr; margin-top: 48px; position: relative; }
+@media (min-width: 800px) { .steps { grid-template-columns: repeat(3, 1fr); } .steps::before { content: ""; position: absolute; top: 47px; left: 16%; right: 16%; border-top: 2px dashed rgba(15,90,84,.25); } }
+.step { background: var(--card); border-radius: 22px; padding: 28px; box-shadow: var(--shadow); position: relative; transition: transform .2s, box-shadow .2s; }
+.step:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.step .ic { width: 50px; height: 50px; border-radius: 15px; background: var(--teal); color: #fff; display: grid; place-items: center; margin-bottom: 20px; position: relative; z-index: 1; box-shadow: 0 8px 18px -6px rgba(15,90,84,.6); }
+.step .ic svg { width: 24px; height: 24px; }
+.step .n { position: absolute; top: 24px; right: 26px; font: 500 italic 40px var(--serif); color: var(--teal2); }
 .step p { color: var(--ink2); margin-top: 8px; font-size: 16px; }
 
 /* rules */
-.rules { display: grid; gap: 14px 40px; grid-template-columns: 1fr; margin-top: 34px; padding: 0; list-style: none; }
-@media (min-width: 760px) { .rules { grid-template-columns: 1fr 1fr; } }
-.rules li { padding-left: 30px; position: relative; color: var(--ink2); }
-.rules li::before { content: ""; position: absolute; left: 0; top: 9px; width: 14px; height: 8px; border-left: 2.5px solid var(--teal); border-bottom: 2.5px solid var(--teal); transform: rotate(-45deg); }
-.rules b { color: var(--ink); }
+.rules { display: grid; gap: 16px; grid-template-columns: 1fr; margin-top: 44px; }
+@media (min-width: 640px) { .rules { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) { .rules { grid-template-columns: repeat(3, 1fr); } }
+.rule-c { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; transition: border-color .2s, transform .2s; }
+.rule-c:hover { border-color: rgba(15,90,84,.4); transform: translateY(-2px); }
+.rule-c .ic { width: 40px; height: 40px; border-radius: 12px; background: var(--teal2); color: var(--teal); display: grid; place-items: center; margin-bottom: 14px; }
+.rule-c .ic svg { width: 20px; height: 20px; }
+.rule-c p { color: var(--ink2); font-size: 15.5px; margin-top: 6px; }
 
 /* price */
-.price { background: var(--teal); color: #fff; border-radius: 24px; padding: 44px; display: grid; gap: 34px; grid-template-columns: 1fr; }
-@media (min-width: 860px) { .price { grid-template-columns: 1fr 1fr; padding: 56px; } }
-.price .eyebrow { color: #9fd3cb; }
-.price h2 { color: #fff; margin-top: 10px; }
-.price p { color: #cfe5e1; margin-top: 14px; }
-.tiers { display: grid; gap: 14px; }
-.tier { background: rgba(255,255,255,.08); border-radius: var(--r); padding: 22px 24px; }
-.tier .amt { font: 600 34px var(--serif); }
-.tier .amt small { font: 500 15px var(--sans); color: #cfe5e1; margin-left: 4px; }
-.tier p { margin-top: 6px; font-size: 15.5px; }
+.price { position: relative; overflow: hidden; background: var(--teal); color: #fff; border-radius: 34px; padding: 46px 30px; display: grid; gap: 36px; grid-template-columns: 1fr; }
+@media (min-width: 880px) { .price { grid-template-columns: 1fr 1.05fr; padding: 64px; } }
+.price::before { content: ""; position: absolute; width: 520px; height: 520px; right: -160px; top: -200px; background: radial-gradient(circle, rgba(159,211,203,.35), transparent 65%); }
+.price > * { position: relative; }
+.price .eyebrow { color: var(--mint); }
+.price h2 { color: #fff; margin-top: 12px; }
+.price h2 em { color: var(--mint); }
+.price > div > p { color: #cfe5e1; margin-top: 16px; }
+.incl { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 9px; color: #e2f1ee; font-size: 15.5px; }
+.incl li { display: flex; gap: 10px; align-items: flex-start; }
+.incl li::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: 3px; border-radius: 50%; background: rgba(159,211,203,.25) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239fd3cb' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L19 7'/%3E%3C/svg%3E") center/11px no-repeat; }
+.tiers { display: grid; gap: 14px; align-content: center; }
+.tier { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 22px; padding: 26px 28px; backdrop-filter: blur(4px); }
+.tier.main { background: #fff; color: var(--ink); border-color: #fff; }
+.tier.main p { color: var(--ink2); }
+.tier .amt { font: 600 46px/1 var(--serif); letter-spacing: -.02em; }
+.tier .amt small { font: 500 15px var(--sans); opacity: .75; margin-left: 6px; letter-spacing: 0; }
+.tier p { margin-top: 10px; font-size: 15.5px; color: #cfe5e1; }
+.tier .lbl { font-size: 12.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 10px; opacity: .7; }
 
 /* about */
-.cases { display: grid; gap: 16px; grid-template-columns: 1fr; margin-top: 30px; }
-@media (min-width: 760px) { .cases { grid-template-columns: 1fr 1fr; } }
-.case { border-top: 2px solid var(--ink); padding-top: 14px; }
-.case p { color: var(--ink2); font-size: 16px; margin-top: 6px; }
+.me { display: flex; gap: 18px; align-items: center; margin-top: 22px; }
+.me .mono { width: 72px; height: 72px; border-radius: 22px; background: linear-gradient(135deg, var(--teal), #3a8c82); color: #fff; display: grid; place-items: center; font: 600 28px var(--serif); flex: none; box-shadow: 0 10px 24px -10px rgba(15,90,84,.7); }
+.me b { display: block; font: 600 22px var(--serif); }
+.me small { color: var(--muted); font-size: 14.5px; }
+.cases { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .cases { grid-template-columns: 1fr 1fr; } }
+.case { background: var(--card); border-radius: 20px; padding: 22px; box-shadow: var(--shadow); }
+.case .ic { width: 38px; height: 38px; border-radius: 11px; background: var(--amber2); color: var(--amber); display: grid; place-items: center; margin-bottom: 12px; }
+.case .ic svg { width: 19px; height: 19px; }
+.case p { color: var(--ink2); font-size: 15.3px; margin-top: 6px; }
 
 /* faq */
-details { border-bottom: 1px solid var(--line); padding: 18px 0; }
-summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
-summary::after { content: "+"; color: var(--teal); font-size: 22px; line-height: 1; }
-details[open] summary::after { content: "–"; }
-details p { color: var(--ink2); margin-top: 10px; max-width: 46em; }
+.faq { display: grid; gap: 12px; margin-top: 36px; max-width: 860px; }
+details { background: var(--card); border-radius: 18px; padding: 20px 24px; box-shadow: 0 1px 2px rgba(22,32,30,.05); transition: box-shadow .2s; }
+details[open] { box-shadow: var(--shadow); }
+summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--teal2); color: var(--teal); display: grid; place-items: center; font-size: 19px; line-height: 1; transition: transform .2s; }
+details[open] summary::after { transform: rotate(45deg); }
+details p { color: var(--ink2); margin-top: 12px; max-width: 46em; }
 
 /* close */
-.close { text-align: center; }
-.close .lede { margin: 16px auto 28px; }
-footer { padding: 34px 0 50px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+.closeBox { position: relative; overflow: hidden; text-align: center; border-radius: 34px; padding: 70px 26px; background: linear-gradient(135deg, #fbeedb 0%, #e2eeeb 100%); }
+.closeBox .dots { mask-image: radial-gradient(ellipse at 50% 50%, #000 0%, transparent 70%); -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 0%, transparent 70%); }
+.closeBox > * { position: relative; }
+.closeBox .lede { margin: 18px auto 30px; }
+.closeBox small { display: block; margin-top: 16px; color: var(--muted); font-size: 14px; }
+@media (max-width: 640px) {
+  .nav .wrap { height: 60px; }
+  .logo { font-size: 16px; white-space: nowrap; }
+  .logo i { width: 26px; height: 26px; }
+  .nav a.small { white-space: nowrap; padding: 8px 14px; font-size: 14px; }
+  .tl { height: 140px; }
+  .tl-bar { top: 80px; } .tl-ticks { top: 106px; }
+  .pin span { font-size: 10.5px; padding: 2px 5px; }
+  .pin.hi::after { height: 54px; }
+  .pin:not(.hi) { top: 28px; }
+}
+footer { padding: 40px 0 54px; color: var(--muted); font-size: 14px; }
 </style>
 </head>
 <body>
 
-<div class="wrap top">
-  <a class="logo" href="#">Clinic <b>Enquiry</b> Assistant</a>
-  <a class="small" href="#talk">Book a 20-minute call →</a>
-</div>
-
-<div class="wrap hero">
-  <div>
-    <p class="eyebrow">For independent dental &amp; aesthetics clinics in the UK</p>
-    <h1 style="margin-top:14px">Every new patient enquiry answered within a minute. Including Sunday night.</h1>
-    <p class="lede">A lot of treatment enquiries arrive after reception has gone home. The assistant replies straight away on your website, WhatsApp and Instagram, answers the usual questions from your own price list, and hands your team a ready-to-book summary in the morning.</p>
-    <div class="cta">
-      <a class="btn primary" href="#talk">Book a 20-minute call</a>
-      <a class="btn ghost" href="#demo" id="playHero">Watch it answer ↓</a>
-    </div>
-    <ul class="facts">
-      <li>Your prices, your tone</li>
-      <li>Never gives clinical advice</li>
-      <li>UK GDPR, data processing agreement</li>
-    </ul>
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12Z"/><path d="M9 12h.01M12 12h.01M15 12h.01"/></svg></i>Clinic Enquiry Assistant</a>
+    <a class="small" href="#talk">Book a call</a>
   </div>
+</nav>
 
-  <div id="demo">
-    <div class="phone">
-      <div class="phead">
-        <div class="avatar">L</div>
-        <div><b>Larkfield Dental Studio</b><small>Demo clinic · assistant replies</small></div>
-        <div class="clock">Sunday<br><span id="clockT">21:47</span></div>
-      </div>
-      <div class="chat" id="chat" aria-live="polite"></div>
-      <div class="choices" id="choices"></div>
-    </div>
-    <p class="demo-note">A scripted demo with a made-up clinic. Pick what the patient says.</p>
-    <div class="handover" id="handover">
-      <p class="eyebrow">What reception sees on Monday at 8:00</p>
-      <dl id="hdl"></dl>
-    </div>
-  </div>
-</div>
-
-<section class="rule">
-  <div class="wrap split">
+<div class="heroSec">
+  <div class="heroBg"><div class="dots"></div></div>
+  <div class="wrap hero">
     <div>
-      <p class="eyebrow">The problem</p>
-      <h2 style="margin-top:10px">The patient who enquires at 9pm has usually asked two other clinics by 9:05.</h2>
+      <span class="badge"><b>UK</b> For independent dental &amp; aesthetics clinics</span>
+      <h1>Every new patient enquiry answered within a minute. Even on <em>Sunday night<svg viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M3 14 C 70 4, 150 4, 297 11"/></svg></em>.</h1>
+      <p class="lede">A lot of treatment enquiries arrive after reception has gone home. The assistant replies straight away, answers from your own price list, and hands your team a ready-to-book summary in the morning.</p>
+      <div class="cta">
+        <a class="btn primary" href="#talk">Book a 20-minute call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#demo" id="playHero">Try the demo</a>
+      </div>
+      <div class="channels">
+        <span>Answers on</span>
+        <span class="chan"><i><svg viewBox="0 0 24 24" fill="none" stroke="#0f5a54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/></svg></i>Website</span>
+        <span class="chan"><i><svg viewBox="0 0 24 24" fill="none" stroke="#1fa855" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6L3 21Z"/></svg></i>WhatsApp</span>
+        <span class="chan"><i><svg viewBox="0 0 24 24" fill="none" stroke="#c13584" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></i>Instagram</span>
+      </div>
     </div>
-    <div class="body">
-      <p>Someone thinking about implants or aligners researches in the evening, fills in three contact forms and books with whoever answers first. Your team is excellent on the phone at 10am, but by then the decision is often made.</p>
-      <p>Hiring an evening receptionist doesn't pay for itself. A generic chatbot that says "please call us during opening hours" doesn't help either. What helps is a quick, accurate, friendly answer that moves the patient towards a consultation, and a clean handover so your team can confirm it first thing.</p>
+
+    <div id="demo">
+      <div class="stage">
+        <div class="chip c1" id="chip1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Replied in seconds</b><small>Clinic closed · Sunday</small></span></div>
+        <div class="chip c2" id="chip2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b id="chip2t">Consultation held</b><small>Waiting for reception</small></span></div>
+        <div class="chip c3" id="chip3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></span><span><b>Flagged for the team</b><small>No clinical advice given</small></span></div>
+        <div class="phone">
+          <div class="screen">
+            <div class="status"><span class="notch"></span><span id="clockT">21:47</span><span class="sig"><svg viewBox="0 0 16 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.3" y="5.5" width="3" height="6.5" rx="1"/><rect x="8.6" y="3" width="3" height="9" rx="1"/><rect x="12.9" y="0" width="3" height="12" rx="1"/></svg></span></div>
+            <div class="phead">
+              <svg class="back" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>
+              <div class="avatar">L</div>
+              <div><b>Larkfield Dental Studio</b><small>Demo clinic · usually replies instantly</small></div>
+            </div>
+            <div class="chat" id="chat" aria-live="polite"></div>
+            <div class="choices" id="choices"></div>
+          </div>
+        </div>
+      </div>
+      <p class="demo-note">A scripted demo with a made-up clinic. Tap what the patient says.</p>
+      <div class="handover" id="handover">
+        <div class="top"><p class="eyebrow">Reception · Monday 8:00</p><span class="tag" id="htag">Ready to book</span></div>
+        <dl id="hdl"></dl>
+      </div>
     </div>
   </div>
-</section>
+</div>
 
-<section class="rule">
-  <div class="wrap">
-    <p class="eyebrow">How it works</p>
-    <h2 style="margin-top:10px;max-width:20em">Set up in about two weeks. Your team stays in charge.</h2>
-    <div class="steps">
-      <div class="step"><h3>We learn your clinic</h3><p>Your treatments, prices "from", finance options, opening hours, parking, the questions reception answers every day. You approve every answer before it goes live.</p></div>
-      <div class="step"><h3>It answers where patients ask</h3><p>Website chat, WhatsApp Business and Instagram DMs. It answers, asks the right questions, and offers consultation times or takes their preferred slot.</p></div>
-      <div class="step"><h3>Reception gets a summary</h3><p>Name, treatment, budget, preferred time, anything sensitive flagged. Booked straight into your diary where your system allows, otherwise confirmed by your team in one click.</p></div>
+<section>
+  <div class="dark">
+    <div class="wrap" style="padding-top:84px;padding-bottom:84px">
+      <div class="split rv">
+        <div>
+          <p class="eyebrow">The problem</p>
+          <h2 style="margin-top:14px">The patient who enquires at 9pm may have asked <em>two other clinics</em> by 9:05.</h2>
+        </div>
+        <div class="body">
+          <p>Someone thinking about implants or aligners researches in the evening, fills in a few contact forms and often books with whoever answers first. Your team is excellent on the phone at 10am, but by then the decision may be made.</p>
+          <p>An evening receptionist rarely pays for itself, and a chatbot that says "please call us during opening hours" doesn't help either. What helps is a quick, accurate, friendly answer that moves the patient towards a consultation, and a clean handover so your team can confirm it first thing.</p>
+        </div>
+      </div>
+
+      <div class="timeline rv" id="timeline">
+        <div class="tl-head"><b>A day of enquiries at a typical practice</b><small>Illustrative example, not data from a real clinic</small></div>
+        <div class="tl" id="tl">
+          <div class="tl-bar"><div class="tl-open" style="left:35.4%;width:37.5%"></div></div>
+          <div class="tl-ticks"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+        </div>
+        <div class="legend"><span><i style="background:#7cc8bc"></i>Reception open, 8:30–17:30</span><span><i style="background:var(--amber)"></i>Enquiry waits until morning</span><span><i style="background:rgba(255,255,255,.25)"></i>Answered the same day</span></div>
+      </div>
     </div>
-  </div>
-</section>
-
-<section class="rule">
-  <div class="wrap">
-    <p class="eyebrow">Ground rules</p>
-    <h2 style="margin-top:10px;max-width:20em">Built for a clinic, not a shop.</h2>
-    <ul class="rules">
-      <li><b>No clinical advice.</b> Symptoms, pain, medication or "is this normal?" go straight to your team, with an emergency line where you have one.</li>
-      <li><b>Only your information.</b> It answers from what you've approved. If it doesn't know, it says so and passes it on.</li>
-      <li><b>UK GDPR.</b> A data processing agreement with your clinic, and patient messages are never used to train AI models.</li>
-      <li><b>Easy to switch off.</b> One switch hands everything back to your team, for an evening or for good.</li>
-      <li><b>Monthly review.</b> You see every conversation, what was booked, and what it couldn't answer, so the answers get better.</li>
-      <li><b>No long contract.</b> Monthly, cancel any time.</li>
-    </ul>
   </div>
 </section>
 
 <section>
-  <div class="wrap price">
-    <div>
-      <p class="eyebrow">Pricing</p>
-      <h2>Less than one implant consultation a month.</h2>
-      <p>One set-up fee, then a flat monthly fee. AI usage, hosting and changes to answers are included. No per-message charges.</p>
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">How it works</p>
+      <h2 style="margin-top:14px;max-width:18em">Set up in about two weeks. <em>Your team stays in charge.</em></h2>
     </div>
-    <div class="tiers">
-      <div class="tier"><div class="amt">£750<small>one-off set-up</small></div><p>Learning your clinic, writing and approving answers, connecting website, WhatsApp and Instagram, training your team (30 minutes).</p></div>
-      <div class="tier"><div class="amt">£150<small>per month</small></div><p>Running costs, monitoring, monthly review, updates to prices and treatments. Cancel any month.</p></div>
+    <div class="steps">
+      <div class="step rv"><span class="n">1</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5M8 8h4"/></svg></div><h3>We learn your clinic</h3><p>Treatments, prices "from", finance, opening hours, parking, the questions reception answers every day. You approve every answer before it goes live.</p></div>
+      <div class="step rv"><span class="n">2</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12Z"/><path d="M9 12h.01M12 12h.01M15 12h.01"/></svg></div><h3>It answers where patients ask</h3><p>Website chat, WhatsApp Business and Instagram DMs. It answers, asks the right questions, and offers consultation times or takes a preferred slot.</p></div>
+      <div class="step rv"><span class="n">3</span><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2.5 2.5L16 13"/></svg></div><h3>Reception gets a summary</h3><p>Name, treatment, budget, preferred time, anything sensitive flagged. Booked into your diary where your system allows, otherwise confirmed in one click.</p></div>
     </div>
   </div>
 </section>
 
-<section class="rule" id="about">
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">Ground rules</p>
+      <h2 style="margin-top:14px">Built for a clinic, <em>not a shop.</em></h2>
+    </div>
+    <div class="rules">
+      <div class="rule-c rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 9v6M9 12h6"/></svg></div><h3>No clinical advice</h3><p>Symptoms, pain, medication or "is this normal?" go straight to your team, with an emergency line where you have one.</p></div>
+      <div class="rule-c rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><h3>Only your information</h3><p>It answers from what you've approved. If it doesn't know, it says so and passes it on.</p></div>
+      <div class="rule-c rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>UK GDPR</h3><p>A data processing agreement with your clinic, and patient messages are never used to train AI models.</p></div>
+      <div class="rule-c rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg></div><h3>Easy to switch off</h3><p>One switch hands everything back to your team, for an evening or for good.</p></div>
+      <div class="rule-c rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><h3>Monthly review</h3><p>You see every conversation, what was booked and what it couldn't answer, so the answers keep improving.</p></div>
+      <div class="rule-c rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg></div><h3>No long contract</h3><p>Monthly. Cancel any time, no notice period.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="price rv">
+      <div>
+        <p class="eyebrow">Pricing</p>
+        <h2>Less than one implant consultation <em>a month.</em></h2>
+        <p>One set-up fee, then a flat monthly fee. No per-message charges and no surprises.</p>
+        <ul class="incl">
+          <li>AI usage and hosting included</li>
+          <li>Website, WhatsApp and Instagram</li>
+          <li>Changes to prices and answers whenever you need</li>
+          <li>30-minute training for your team</li>
+        </ul>
+      </div>
+      <div class="tiers">
+        <div class="tier"><p class="lbl">Once</p><div class="amt">£750<small>set-up</small></div><p>Learning your clinic, writing and approving answers with you, connecting your channels.</p></div>
+        <div class="tier main"><p class="lbl">Then</p><div class="amt">£150<small>per month</small></div><p>Running costs, monitoring, monthly review and updates. Cancel any month.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="padding-top:20px">
   <div class="wrap split">
-    <div>
+    <div class="rv">
       <p class="eyebrow">Who builds it</p>
-      <h2 style="margin-top:10px">Rashin Gholijani Farahani</h2>
-      <p style="margin-top:14px;color:var(--ink2)">MSc in Artificial Intelligence. Based in Girona, Spain, working with clients remotely. I build messaging assistants that real businesses run every day, and I set each one up personally.</p>
+      <h2 style="margin-top:14px">Set up personally, <em>not by a call centre.</em></h2>
+      <div class="me"><div class="mono">RF</div><div><b>Rashin Gholijani Farahani</b><small>MSc in Artificial Intelligence · Girona, Spain</small></div></div>
+      <p style="margin-top:20px;color:var(--ink2)">I build messaging assistants that real businesses run every day, and I set up and look after each one myself. Working with clinics remotely from Spain.</p>
     </div>
     <div>
       <div class="cases">
-        <div class="case"><h3>Rental enquiries and bookings</h3><p>An assistant that answers guests and handles bookings for a furnished-apartment business. It was later extended to two more buildings.</p></div>
-        <div class="case"><h3>Site reports from WhatsApp</h3><p>For a construction company: messages from site groups turned into a daily brief and weekly follow-up for management.</p></div>
-        <div class="case"><h3>A 250-attendee medical conference</h3><p>Registration and event platform for a medical congress, tested with more than 250 automated checks.</p></div>
-        <div class="case"><h3>Expenses into spreadsheets</h3><p>Petty-cash messages turned into a Google Sheet whose totals match the client's own books.</p></div>
+        <div class="case rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg></div><h3>Rental enquiries and bookings</h3><p>An assistant that answers guests and handles bookings for a furnished-apartment business, later extended to two more buildings.</p></div>
+        <div class="case rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12Z"/></svg></div><h3>Site reports from WhatsApp</h3><p>For a construction company: messages from site groups turned into a daily brief and weekly follow-up for management.</p></div>
+        <div class="case rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg></div><h3>A 250-attendee medical conference</h3><p>Registration and event platform for a medical congress, tested with more than 250 automated checks.</p></div>
+        <div class="case rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></div><h3>Expenses into spreadsheets</h3><p>Petty-cash messages turned into a Google Sheet whose totals match the client's own books.</p></div>
       </div>
-      <p style="margin-top:18px;font-size:14px;color:var(--muted)">Client names are kept private.</p>
+      <p style="margin-top:16px;font-size:14px;color:var(--muted)">Client names are kept private.</p>
     </div>
   </div>
 </section>
 
-<section class="rule">
+<section style="padding-top:20px">
   <div class="wrap">
-    <p class="eyebrow">Questions</p>
-    <h2 style="margin-top:10px">What clinics usually ask</h2>
-    <div style="margin-top:26px">
+    <div class="rv">
+      <p class="eyebrow">Questions</p>
+      <h2 style="margin-top:14px">What clinics usually ask</h2>
+    </div>
+    <div class="faq rv">
       <details><summary>Does it work with our booking system?</summary><p>Where your system allows it (many do, for example through an online booking link or an API), it can offer real free slots. Where it doesn't, it collects the patient's preferred day and time and your team confirms in the morning. Either way the patient gets an answer straight away.</p></details>
       <details><summary>Will patients know they are talking to an assistant?</summary><p>Yes. It introduces itself as the clinic's assistant and offers a person at any point. Patients mostly care that they got a clear answer quickly.</p></details>
       <details><summary>What if it says something wrong?</summary><p>It only uses answers you've approved, it hands over anything clinical or unusual, and you see every conversation. In the first weeks I review conversations with you and adjust the answers.</p></details>
@@ -259,11 +418,15 @@ footer { padding: 34px 0 50px; color: var(--muted); font-size: 14px; border-top:
   </div>
 </section>
 
-<section class="rule close" id="talk">
+<section id="talk" style="padding-top:20px">
   <div class="wrap">
-    <h2>Want to see it with your own prices?</h2>
-    <p class="lede">In a 20-minute call I'll show the assistant answering three real questions your clinic gets, using the treatments and prices on your website.</p>
-    <a class="btn primary" id="mail" href="#">Email me to book a call</a>
+    <div class="closeBox rv">
+      <div class="dots"></div>
+      <h2>Want to see it with <em>your own prices?</em></h2>
+      <p class="lede">In a 20-minute call I'll show the assistant answering three real questions your clinic gets, using the treatments and prices on your website.</p>
+      <a class="btn primary" id="mail" href="#">Email me to book a call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <small id="mailTxt"></small>
+    </div>
   </div>
 </section>
 
@@ -274,36 +437,70 @@ footer { padding: 34px 0 50px; color: var(--muted); font-size: 14px; border-top:
 <script>
 (function () {
   "use strict";
-  /* ---- contact: set before publishing ---- */
+  /* ---- contact ---- */
   const CONTACT_EMAIL = "farahanirashin@gmail.com";
   const SUBJECT = "Enquiry assistant for our clinic";
   const mail = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(SUBJECT);
   document.getElementById("mail").href = mail;
   document.getElementById("mail2").href = mail;
+  document.getElementById("mailTxt").textContent = CONTACT_EMAIL;
+
+  /* ---- nav border on scroll ---- */
+  const nav = document.getElementById("nav");
+  addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 10), { passive: true });
+
+  /* ---- reveal on scroll ---- */
+  const rv = document.querySelectorAll(".rv");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
+    rv.forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + "ms"; io.observe(el); });
+  } else rv.forEach((el) => el.classList.add("in"));
+
+  /* ---- illustrative timeline pins ---- */
+  const tl = document.getElementById("tl");
+  const pins = [["07:10", 0], ["10:20", 1], ["13:05", 1], ["16:40", 1], ["19:15", 0], ["21:47", 0], ["23:30", 0]];
+  pins.forEach(([t, ok], i) => {
+    const [h, m] = t.split(":").map(Number);
+    const p = document.createElement("div");
+    p.className = "pin " + (ok ? "ok" : "miss") + (i % 2 ? "" : " hi");
+    p.style.left = ((h * 60 + m) / 1440 * 100) + "%";
+    p.style.transitionDelay = (i * 120) + "ms";
+    p.innerHTML = `<span>${t}</span>`;
+    tl.appendChild(p);
+  });
 
   /* ---- scripted demo ---- */
   const chat = document.getElementById("chat"), choices = document.getElementById("choices");
   const handover = document.getElementById("handover"), hdl = document.getElementById("hdl");
-  let minute = 47, info = {};
+  const chips = [1, 2, 3].map((n) => document.getElementById("chip" + n));
+  const clockT = document.getElementById("clockT");
+  let minute = 47, info = {}, runId = 0;
   const now = () => "21:" + String(minute).padStart(2, "0");
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const scroll = () => { chat.scrollTop = chat.scrollHeight; };
+  const timers = [];
+  const chip = (i, on) => {
+    clearTimeout(timers[i]);
+    chips[i].classList.toggle("on", on);
+    if (on) timers[i] = setTimeout(() => chips[i].classList.remove("on"), 4200);
+  };
 
   function add(who, text) {
     const d = document.createElement("div");
     d.className = "msg " + who;
     d.textContent = text;
     if (who !== "sys") { const t = document.createElement("time"); t.textContent = now(); d.appendChild(t); }
-    chat.appendChild(d); scroll();
+    chat.appendChild(d); clockT.textContent = now(); scroll();
   }
   async function bot(text, ms) {
+    const id = runId;
     const t = document.createElement("div"); t.className = "typing"; t.innerHTML = "<i></i><i></i><i></i>";
     chat.appendChild(t); scroll();
     await wait(ms || Math.min(1800, 500 + text.length * 9));
-    t.remove(); add("bot", text);
+    t.remove(); if (id === runId) add("bot", text);
   }
-  function ask(opts) {
-    choices.innerHTML = "";
+  function ask(opts, hint) {
+    choices.innerHTML = hint ? `<span class="hint">${hint}</span>` : "";
     return new Promise((res) => opts.forEach((o) => {
       const b = document.createElement("button"); b.textContent = o.label;
       b.onclick = () => { choices.innerHTML = ""; add("them", o.say || o.label); res(o); };
@@ -312,48 +509,52 @@ footer { padding: 34px 0 50px; color: var(--muted); font-size: 14px; border-top:
   }
 
   async function run() {
+    runId++;
     chat.innerHTML = ""; choices.innerHTML = ""; handover.classList.remove("show"); minute = 47; info = {};
+    chips.forEach((c, i) => chip(i, false));
     add("sys", "Sunday · clinic closed");
     add("them", "Hi, how much is Invisalign at your clinic? Do you do payment plans?");
     await bot("Hi, thanks for getting in touch with Larkfield Dental Studio 😊 I'm the clinic's assistant.\n\nInvisalign starts from £2,950 depending on how much movement you need. We offer 0% finance over 12 months, or spread it over up to 5 years, from about £55 a month.\n\nThe first step is a consultation with a 3D scan, which is £50 and taken off the treatment if you go ahead.", 2200);
+    chip(0, true);
     minute++;
     await bot("Can I ask what you'd like to change? It helps the dentist prepare.");
     const a = await ask([
       { label: "Gaps at the front", say: "I've got a few gaps at the front and one tooth that's a bit crooked", k: "Gaps at the front, one crooked tooth" },
       { label: "Crowding", say: "My bottom teeth are quite crowded, I had braces as a teenager", k: "Crowding, lower teeth. Braces as a teenager" },
       { label: "Something hurts", say: "Actually one of my teeth has been hurting a lot since Friday", k: "pain" },
-    ]);
+    ], "Patient says:");
     minute++;
     if (a.k === "pain") {
       await bot("I'm sorry to hear that. I can't give advice about pain, so I've flagged this for our team as a priority.\n\nIf it's severe, swelling, or affecting your breathing or swallowing, please call NHS 111 or go to A&E now.\n\nOtherwise our emergency appointments open at 8:00 tomorrow. Can I take your name and number so the team calls you first thing?", 2400);
-      await ask([{ label: "Sarah, 07700 900123", say: "Sarah Collins, 07700 900123" }]);
+      chip(2, true);
+      await ask([{ label: "Sarah, 07700 900123", say: "Sarah Collins, 07700 900123" }], "Patient says:");
       minute++;
       await bot("Thanks Sarah. You're first on the list for a call at 8:00 tomorrow. I hope it eases overnight.");
-      return show({ Patient: "Sarah Collins · 07700 900123", Reason: "Tooth pain since Friday (not triaged by assistant)", Flag: "⚠ Priority call at 8:00 · NHS 111 advice given", Source: "WhatsApp · Sun 21:49" });
+      return show({ Patient: "Sarah Collins · 07700 900123", Reason: "Tooth pain since Friday (not triaged by assistant)", Action: "Priority call at 8:00 · NHS 111 advice given", Source: "WhatsApp · Sun 21:49" }, "Priority call");
     }
     info.reason = a.k;
     await bot("That's a very common Invisalign case 👍 The dentist will confirm at the consultation, and you'll see a 3D preview of the result on the day.\n\nThese consultation times are free this week:");
-    const s = await ask([
-      { label: "Tue 17:30" }, { label: "Wed 12:15" }, { label: "Sat 10:00" },
-    ]);
+    const s = await ask([{ label: "Tue 17:30" }, { label: "Wed 12:15" }, { label: "Sat 10:00" }], "Pick a time:");
     info.slot = s.label; minute++;
     await bot("Great, I've held " + s.label + " for you. What name and mobile number should I put it under?");
-    await ask([{ label: "Sarah, 07700 900123", say: "Sarah Collins, 07700 900123" }]);
+    document.getElementById("chip2t").textContent = s.label + " held";
+    chip(1, true);
+    await ask([{ label: "Sarah, 07700 900123", say: "Sarah Collins, 07700 900123" }], "Patient says:");
     minute++;
     await bot("Lovely, thanks Sarah. You're pencilled in for " + s.label + " at our Larkfield Road practice (free parking at the back).\n\nOur team will confirm by text tomorrow morning. Anything else I can help with?");
-    await ask([{ label: "Is the £50 refundable?", say: "Is the £50 refundable if I don't go ahead?" }]);
+    await ask([{ label: "Is the £50 refundable?", say: "Is the £50 refundable if I don't go ahead?" }], "Patient says:");
     minute++;
     await bot("The £50 covers the consultation and 3D scan, so it isn't refunded if you decide not to go ahead. If you do, it comes off your treatment. You can move the appointment for free with 24 hours' notice.");
-    show({ Patient: "Sarah Collins · 07700 900123", Treatment: "Invisalign · " + info.reason, Interest: "Asked about finance and the £50 consultation", Booking: info.slot + " · pencilled, needs confirming", Source: "WhatsApp · Sun 21:47–21:53" });
+    show({ Patient: "Sarah Collins · 07700 900123", Treatment: "Invisalign · " + info.reason, Interest: "Asked about finance and the £50 fee", Booking: info.slot + " · pencilled, needs confirming", Source: "WhatsApp · Sun 21:47–21:53" }, "Ready to book");
   }
-  function show(rows) {
+  function show(rows, tag) {
+    document.getElementById("htag").textContent = tag;
     hdl.innerHTML = Object.entries(rows).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
     handover.classList.add("show");
     const again = document.createElement("button"); again.textContent = "↺ Play again";
-    again.onclick = run; choices.appendChild(again);
+    again.onclick = run; choices.innerHTML = ""; choices.appendChild(again);
   }
 
-  /* start when the demo scrolls into view */
   let started = false;
   const go = () => { if (!started) { started = true; run(); } };
   if ("IntersectionObserver" in window) {
